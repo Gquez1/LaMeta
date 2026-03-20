@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>BiBu Tag 3 — Steuerrecht Komplett</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --cream:#faf8f3;--warm:#f5f0e8;--card:#fff;--border:#e8e2d9;
+  --text:#3d3530;--muted:#8a7f75;--light:#b5aca0;
+  --sage:#7a9e8e;--sage-l:#d4e6de;--sage-ll:#eef6f2;
+  --sand:#c9a96e;--sand-l:#f0dfc0;--sand-ll:#fdf5e8;
+  --blue:#6b8faf;--blue-l:#ccdce8;--blue-ll:#eef4f9;
+  --rose:#c47b7b;--rose-l:#f0d0d0;--rose-ll:#fdf0f0;
+  --lav:#8e7faf;--lav-l:#d8d0f0;--lav-ll:#f3f0fb;
+  --teal:#5f9ea0;--teal-l:#c8e0e0;--teal-ll:#edf6f6;
+  --red:#d64040;--red-l:#f5c0c0;--red-ll:#fef0f0;
+  --green:#4a9a6a;--green-l:#b8e0c8;--green-ll:#edf7f2;
+}
+html{font-size:15px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--text);font-family:'Nunito',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--sand),var(--rose),var(--lav));z-index:9999;width:0%;transition:width .2s}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(160deg,#f6f0e4,#f2eaf5);padding:36px 20px 28px;text-align:center;border-bottom:1px solid var(--border)}
+.hero-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9a7040;background:var(--sand-ll);border:1px solid var(--sand-l);padding:5px 14px;border-radius:100px;margin-bottom:14px}
+.hero h1{font-family:'Lora',serif;font-size:26px;font-weight:600;line-height:1.2;margin-bottom:10px}
+.hero h1 em{font-style:italic;color:var(--sand)}
+.hero-sub{font-size:13px;color:var(--muted);margin-bottom:18px;max-width:340px;margin-left:auto;margin-right:auto}
+.hero-pills{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.pill{font-size:12px;font-weight:600;padding:6px 12px;border-radius:100px;display:flex;align-items:center;gap:4px}
+.p-sand{background:var(--sand-ll);color:#9a7040;border:1px solid var(--sand-l)}
+.p-rose{background:var(--rose-ll);color:var(--rose);border:1px solid var(--rose-l)}
+.p-lav{background:var(--lav-ll);color:var(--lav);border:1px solid var(--lav-l)}
+.p-sage{background:var(--sage-ll);color:var(--sage);border:1px solid var(--sage-l)}
+.p-red{background:var(--red-ll);color:var(--red);border:1px solid var(--red-l)}
+
+/* ── NAVIGATION ── */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;z-index:200;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 1px;gap:2px;border:none;background:none;cursor:pointer;color:var(--light);min-height:54px;-webkit-appearance:none;transition:all .2s;font-family:'Nunito',sans-serif}
+.bnav-btn.active{color:#9a7040;background:var(--sand-ll)}
+.bnav-icon{font-size:18px;line-height:1}
+.bnav-label{font-size:9px;font-weight:700;letter-spacing:.3px;line-height:1}
+
+/* ── CONTENT ── */
+.content{padding:14px 14px 88px;max-width:640px;margin:0 auto}
+.section{display:none}
+.section.active{display:block}
+
+/* ── SECTION HEADER ── */
+.sec-hd{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.sec-hd h2{font-family:'Lora',serif;font-size:21px;font-weight:600;margin-bottom:5px;line-height:1.3}
+.sec-hd p{font-size:13px;color:var(--muted);line-height:1.5}
+.step-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+
+/* ── PRIORITY BADGE ── */
+.prio{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:100px;margin-bottom:8px}
+.prio-high{background:var(--red-ll);color:var(--red);border:1px solid var(--red-l)}
+.prio-med{background:var(--sand-ll);color:#9a7040;border:1px solid var(--sand-l)}
+.prio-low{background:var(--sage-ll);color:var(--sage);border:1px solid var(--sage-l)}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.card-title{font-family:'Lora',serif;font-size:17px;font-weight:600;margin-bottom:5px}
+.card-sub{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.4}
+
+/* ── COLLAPSIBLE ── */
+.coll{margin-bottom:10px}
+.coll-hd{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;-webkit-user-select:none;user-select:none;transition:all .2s;border-left:4px solid var(--ac,var(--sand))}
+.coll-hd:active{opacity:.85}
+.coll.open .coll-hd{border-radius:12px 12px 0 0;border-bottom:none}
+.coll-icon{font-size:20px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--warm);border-radius:8px;flex-shrink:0}
+.coll-meta{flex:1;min-width:0}
+.coll-num{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--light);margin-bottom:1px}
+.coll-title{font-family:'Lora',serif;font-size:15px;font-weight:500;line-height:1.3}
+.coll-para{font-size:11px;color:var(--muted);margin-top:2px}
+.coll-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.coll-pts{font-family:'Lora',serif;font-size:18px;font-weight:600}
+.toggle{font-size:13px;color:var(--light);transition:transform .3s}
+.coll.open .toggle{transform:rotate(90deg)}
+.coll-body{display:none;background:var(--warm);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:16px}
+.coll.open .coll-body{display:block}
+
+/* ── INFO BOXES ── */
+.box{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;margin-bottom:10px;font-size:13px;line-height:1.5}
+.box-warn{background:var(--red-ll);border:1px solid var(--red-l)}
+.box-ok{background:var(--green-ll);border:1px solid var(--green-l)}
+.box-tip{background:var(--sand-ll);border:1px solid var(--sand-l)}
+.box-info{background:var(--blue-ll);border:1px solid var(--blue-l)}
+.box-lav{background:var(--lav-ll);border:1px solid var(--lav-l)}
+.box i{flex-shrink:0;font-style:normal;font-size:15px;margin-top:1px}
+
+/* ── TAGS ── */
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;line-height:1.5;margin:2px}
+.t-hgb{background:var(--sage-ll);color:var(--sage);border:1px solid var(--sage-l)}
+.t-est{background:var(--sand-ll);color:#9a7040;border:1px solid var(--sand-l)}
+.t-ust{background:var(--lav-ll);color:var(--lav);border:1px solid var(--lav-l)}
+.t-ao{background:var(--rose-ll);color:var(--rose);border:1px solid var(--rose-l)}
+.t-kst{background:var(--teal-ll);color:var(--teal);border:1px solid var(--teal-l)}
+
+/* ── CODE / FORMULA BLOCKS ── */
+.schema{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--sand);border-radius:10px;padding:14px 16px;margin:10px 0;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:2;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+.schema.blue{border-left-color:var(--blue)}
+.schema.green{border-left-color:var(--green)}
+.schema.red{border-left-color:var(--red)}
+.schema.lav{border-left-color:var(--lav)}
+.schema-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sand);margin-bottom:6px}
+.schema-label.blue{color:var(--blue)}
+.schema-label.green{color:var(--green)}
+
+/* ── STEPS LIST ── */
+.steps{list-style:none;display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.step-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:white;border-radius:8px;border:1px solid var(--border);font-size:13px;line-height:1.45}
+.step-n{font-size:11px;font-weight:700;color:var(--sand);background:var(--sand-ll);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;border:1px solid var(--sand-l)}
+.step-n.blue{color:var(--blue);background:var(--blue-ll);border-color:var(--blue-l)}
+.step-n.lav{color:var(--lav);background:var(--lav-ll);border-color:var(--lav-l)}
+.step-n.rose{color:var(--rose);background:var(--rose-ll);border-color:var(--rose-l)}
+.step-n.green{color:var(--green);background:var(--green-ll);border-color:var(--green-l)}
+
+/* ── COMPARE TABLE ── */
+.cmp{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.cmp th{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:var(--warm);padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+.cmp td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.4}
+.cmp tr:last-child td{border-bottom:none}
+.cmp tr:hover td{background:var(--cream)}
+.cmp-wrap{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:10px 0}
+
+/* ── PRACTICE CASE ── */
+.praxis{background:white;border:1px solid var(--blue-l);border-radius:14px;padding:16px;margin:12px 0;border-left:4px solid var(--blue)}
+.praxis-hd{font-family:'Lora',serif;font-size:14px;font-weight:600;color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.praxis-body{font-size:13px;line-height:1.6}
+.solution{background:var(--green-ll);border:1px solid var(--green-l);border-radius:10px;padding:14px;margin-top:10px;display:none}
+.solution.show{display:block}
+.sol-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;background:var(--green-ll);border:1px solid var(--green-l);border-radius:100px;font-size:12px;font-weight:700;color:var(--green);cursor:pointer;margin-top:10px;-webkit-appearance:none}
+
+/* ── IHK ANSWER STYLE ── */
+.ans-bad{background:var(--red-ll);border:1px solid var(--red-l);border-radius:8px;padding:10px 12px;font-size:13px;margin:6px 0}
+.ans-good{background:var(--green-ll);border:1px solid var(--green-l);border-radius:8px;padding:10px 12px;font-size:13px;margin:6px 0}
+.ans-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.ans-bad .ans-label{color:var(--red)}
+.ans-good .ans-label{color:var(--green)}
+
+/* ── UST SCHEMA TABLE ── */
+.ust-tbl{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.ust-tbl td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.45}
+.ust-tbl tr:last-child td{border-bottom:none}
+.ust-num{font-size:12px;font-weight:700;color:#9a7040;background:var(--sand-ll);width:32px;text-align:center;border-right:1px solid var(--border);flex-shrink:0}
+.ust-q{font-weight:600;color:var(--text);min-width:120px}
+.ust-a{color:var(--muted)}
+
+/* ── TIMELINE ── */
+.tl{display:flex;flex-direction:column;position:relative;margin:10px 0}
+.tl::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-row{display:flex;padding-bottom:14px;position:relative}
+.tl-dot{position:absolute;left:12px;top:10px;width:16px;height:16px;border-radius:50%;border:2.5px solid white;box-shadow:0 0 0 2px var(--border);z-index:1}
+.tl-r{margin-left:46px;flex:1}
+.tl-yr{font-family:'Lora',serif;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:3px}
+.tl-card{background:white;border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5}
+.tl-title{font-family:'Lora',serif;font-size:14px;font-weight:500;margin-bottom:3px}
+
+/* ── MINI-TEST ── */
+.quiz-card{background:white;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+.quiz-q{font-family:'Lora',serif;font-size:15px;font-weight:500;margin-bottom:14px;line-height:1.4}
+.quiz-opts{display:flex;flex-direction:column;gap:7px}
+.quiz-opt{padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;cursor:pointer;-webkit-user-select:none;user-select:none;transition:all .2s;background:white}
+.quiz-opt:active{opacity:.8}
+.quiz-opt.correct{background:var(--green-ll);border-color:var(--green);color:var(--green)}
+.quiz-opt.wrong{background:var(--red-ll);border-color:var(--red);color:var(--red)}
+.quiz-feedback{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:13px;display:none;line-height:1.5}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:var(--green-ll);border:1px solid var(--green-l);color:var(--green)}
+.quiz-feedback.no{background:var(--red-ll);border:1px solid var(--red-l);color:var(--red)}
+
+/* ── SPICKZETTEL ── */
+.spick-hero{background:linear-gradient(160deg,var(--sand-ll),var(--rose-ll));border:1px solid var(--sand-l);border-radius:16px;padding:22px 18px;text-align:center;margin-bottom:18px}
+.spick-hero h2{font-family:'Lora',serif;font-size:21px;font-weight:600;margin-bottom:6px}
+.spick-hero p{font-size:12px;color:var(--muted)}
+.spick-hero em{font-style:italic;color:#9a7040}
+.scard{background:white;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
+.scard-hd{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.scard-ico{font-size:16px}
+.scard-title{font-family:'Lora',serif;font-size:14px;font-weight:600}
+.time-r{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--border);font-size:12px}
+.time-r:last-child{border-bottom:none}
+.t-chip{font-family:'Lora',serif;font-size:11px;padding:3px 8px;border-radius:100px;background:var(--sand-ll);color:#9a7040;border:1px solid var(--sand-l);min-width:82px;text-align:center;flex-shrink:0}
+.t-desc{color:var(--muted);flex:1;line-height:1.3}
+.t-pts{font-size:11px;font-weight:700;color:#9a7040;flex-shrink:0}
+.moti{background:linear-gradient(160deg,var(--sand-ll),#f6f0e4);border:1px solid var(--sand-l);border-radius:14px;padding:22px 18px;text-align:center;margin-top:14px}
+.moti-q{font-family:'Lora',serif;font-size:14px;font-style:italic;line-height:1.7;margin-bottom:8px}
+.moti-s{font-size:12px;color:var(--muted)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:400px){
+  .hero h1{font-size:22px}
+  .card-title{font-size:15px}
+  .schema{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">⚖️ Tag 3 — Steuerrecht</div>
+  <h1>Aufgabenstellung 3<br><em>Dein komplettes Lernsystem</em></h1>
+  <p class="hero-sub">Von der Theorie bis zur Prüfungssimulation — strukturiert, präzise, prüfungsreif.</p>
+  <div class="hero-pills">
+    <div class="pill p-sand">🕐 240 Min</div>
+    <div class="pill p-rose">⭐ 100 P</div>
+    <div class="pill p-lav">📋 7 Aufg.</div>
+    <div class="pill p-red">🎯 80+ P möglich</div>
+  </div>
+</header>
+
+<div class="content">
+
+<!-- ══════════════════════════════════
+     BLOCK 1 — KERNINHALTE (80% Prüfung)
+══════════════════════════════════ -->
+<section class="section active" id="s-kern">
+<div class="sec-hd">
+  <span class="step-lbl">📚 Block 1 — Kerninhalte</span>
+  <h2>Gewerbesteuer & Umsatzsteuer</h2>
+  <p>Diese zwei Themen bringen zusammen <strong>32 von 100 Punkten</strong> — und kommen in 100% aller Prüfungen vor.</p>
+</div>
+
+<!-- ══ GEWERBESTEUER ══ -->
+<div class="card">
+  <div class="prio prio-high">🔥 Priorität 1 · Immer in der Prüfung</div>
+  <div class="card-title">🏙️ Gewerbesteuer</div>
+  <div class="card-sub">§§ 7–11 GewStG · Stets Aufgabe 1 · ca. 16 Punkte · Schema auswendig lernen!</div>
+
+  <!-- Das vollständige Schema -->
+  <div class="schema-label">Das vollständige Berechnungsschema</div>
+  <div class="schema">Gewinn lt. Steuerbilanz (§ 7 GewStG)           XX.XXX €
++ Hinzurechnungen § 8 GewStG (Finanzierungsanteile):
+  Entgelte für Schulden (Zinsen) × 25%
+    abzgl. Freibetrag 100.000 €
+  Leasingraten bewegl. WG:     1/5  × 25%
+  Leasingraten unbewgl. WG:    1/2  × 25%  ← oft vergessen!
+  Miet-/Pachtzinsen bewegl.:   1/5  × 25%
+  Miet-/Pachtzinsen unbewgl.:  1/2  × 25%
+  Lizenzen/Konzessionen:       1/4  × 25%
+  Gewinnanteile stille Ges.:   1/1  × 25%  ← 100%!
+  Verluste Beteiligungen (§ 8 Nr.8): voll hinzurechnen
++ Spenden (§ 8 Nr.9): zunächst hinzurechnen
+– Kürzungen § 9 GewStG:
+  Grundstücke:     1,2% des Einheitswerts
+  Dividenden aus Beteiligung ≥ 15% (§ 9 Nr.2a)
+  Gewinnanteile aus PersGes. (§ 9 Nr.2)
+  Spenden bis Höchstbetrag (§ 9 Nr.5)
+= Gewerbeertrag          (auf volle 100 € ABRUNDEN!)
+– Freibetrag 24.500 €    (NUR PersGes. / EinzelU!)
+= verbleibender Gewerbeertrag
+× Steuermesszahl 3,5%
+= Steuermessbetrag
+× Hebesatz der Gemeinde (z.B. 490%)
+= Gewerbesteuer</div>
+
+  <div class="box box-warn"><i>⚡</i><span><strong>3 klassische Fallen:</strong> (1) Freibetrag bei GmbH/AG → NEIN. (2) GewSt selbst nicht abziehbar (§ 4 Abs.5b EStG). (3) Gewerbeertrag auf volle 100 € abrunden, nicht kaufmännisch runden.</span></div>
+
+  <!-- Vollständiges Zahlenbeispiel -->
+  <div class="coll" id="gew-ex">
+    <div class="coll-hd" style="--ac:#c9a96e" onclick="tog('gew-ex')">
+      <div class="coll-icon">🔢</div>
+      <div class="coll-meta"><div class="coll-num">Vollständiges Beispiel</div><div class="coll-title">Software GmbH 2022 — Schritt für Schritt</div></div>
+      <span class="toggle">▶</span>
+    </div>
+    <div class="coll-body">
+      <div class="schema-label">Ausgangsdaten</div>
+      <div class="schema">JÜ lt. HB:                        1.452.000 €
+Überleitung HB → StB:              + 56.800 €
+Leasingrate EDV (bewegl. WG):        25.000 €/Jahr
+Büromiete (unbewgl. WG):             72.000 €/Jahr
+Bankzinsen:                          38.000 €/Jahr
+Beteiligungsertrag (20%-Bet.):       48.000 €
+Spende gemeinnützig:                  5.000 €
+GewSt-Vorauszahlungen (als BA):      45.000 €
+Hebesatz Bonn:                          490 %</div>
+      <div class="schema-label green" style="margin-top:14px">Musterlösung</div>
+      <div class="schema green">Gewinn lt. StB:                     1.508.800 €
+  (= 1.452.000 + 56.800)
+
++ Hinzurechnungen § 8:
+  GewSt-VZ rückgängig (§ 4 V 5b)  +   45.000 €
+  Zinsen: 38.000 × 25%             +    9.500 €
+    (FB 100.000 > 38.000 → kein FB-Abzug nötig)
+  Leasing EDV: 25.000 × 1/5 × 25% +    1.250 €
+  Büromiete: 72.000 × 1/2 × 25%   +    9.000 €
+  Spende § 8 Nr.9:                 +    5.000 €
+
+– Kürzungen § 9:
+  Beteiligung ≥ 15%: § 9 Nr.2a    –   48.000 €
+  Spende bis Höchstbetrag § 9 Nr.5 –    5.000 €
+
+= Gewerbeertrag (roh):              1.525.550 €
+  (auf 100 € abrunden)             1.525.500 €
+
+– Freibetrag:                    KEIN (= GmbH!)
+
+× Steuermesszahl 3,5%:              53.392,50 €
+× Hebesatz 490%:                   261.623,25 €
+= Gewerbesteuer:                   261.623,25 €</div>
+      <div class="box box-tip mt-0"><i>💡</i><span>Die GewSt-Vorauszahlungen wurden als Betriebsausgabe gebucht, sind aber gem. § 4 Abs.5b EStG nicht abziehbar → außerbilanzielle Hinzurechnung beim steuerlichen Gewinn.</span></div>
+    </div>
+  </div>
+
+  <!-- Miniübung GewSt -->
+  <div class="praxis">
+    <div class="praxis-hd">✏️ Mini-Übung — selbst lösen!</div>
+    <div class="praxis-body">
+      <strong>Sachverhalt:</strong> Die Möbelhaus GmbH & Co. KG (Hebesatz 430%) hat folgende Daten:<br><br>
+      • Gewinn lt. StB: 380.000 €<br>
+      • Leasingrate Gabelstapler (bewegl. WG): 18.000 €/Jahr<br>
+      • Mietzins Lagerhalle (unbewgl. WG): 60.000 €/Jahr<br>
+      • Zinsen für Bankdarlehen: 22.000 €<br>
+      • Beteiligungsertrag aus 20%-Beteiligung: 15.000 €<br><br>
+      <strong>Ermitteln Sie die Gewerbesteuer.</strong>
+    </div>
+    <button class="sol-btn" onclick="toggleSol('gew-mini-sol')">✅ Lösung anzeigen</button>
+    <div class="solution" id="gew-mini-sol">
+      <div class="schema green">Gewinn lt. StB:                  380.000 €
++ GewSt-VA (falls gebucht):     hier keine Angabe
++ Zinsen: 22.000 × 25%:         + 5.500 €
++ Leasing bew.: 18.000×1/5×25%: + 900 €
++ Miete unbew.: 60.000×1/2×25%: + 7.500 €
+– Beteiligung ≥ 15% § 9 Nr.2a:  – 15.000 €
+
+= Gewerbeertrag:                 378.900 €
+  (auf 100 € abrunden)           378.900 €
+– Freibetrag 24.500 € (KG!):    – 24.500 €
+= verbleibend:                   354.400 €
+× 3,5%:                           12.404 €
+× 430%:                           53.337 €
+= Gewerbesteuer:                  53.337 €</div>
+      <div class="box box-ok" style="margin-top:8px"><i>✅</i><span>KG = Personengesellschaft → Freibetrag 24.500 € abziehen! GmbH & Co. KG gilt als gewerblich, aber der Freibetrag steht der KG (nicht der GmbH-Komplementärin) zu.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ UMSATZSTEUER ══ -->
+<div class="card">
+  <div class="prio prio-high">🔥 Priorität 1 · Immer in der Prüfung</div>
+  <div class="card-title">🏪 Umsatzsteuer</div>
+  <div class="card-sub">§§ 1–27 UStG · Schema auswendig · Leistungsort ist die häufigste Fehlerquelle!</div>
+
+  <!-- Teil A: Das 9-Punkte-Schema -->
+  <div class="schema-label">A) Das 9-Punkte-Schema — für jeden Sachverhalt</div>
+  <div class="cmp-wrap">
+    <table class="ust-tbl">
+      <tr><td class="ust-num">①</td><td><strong>Leistungsart:</strong> Lieferung (§ 3 Abs.1) oder sonstige Leistung (§ 3 Abs.9)?</td></tr>
+      <tr><td class="ust-num">②</td><td><strong>Leistungsort:</strong> → Entscheidungsbaum rechts!</td></tr>
+      <tr><td class="ust-num">③</td><td><strong>Steuerbarkeit:</strong> § 1 Abs.1 Nr.1 UStG — steuerbar (Inland) oder nicht steuerbar?</td></tr>
+      <tr><td class="ust-num">④</td><td><strong>Steuerbefreiung:</strong> § 4 UStG prüfen — steuerpflichtig oder befreit?</td></tr>
+      <tr><td class="ust-num">⑤</td><td><strong>Bemessungsgrundlage:</strong> § 10 Abs.1 UStG (= Entgelt netto, ohne USt)</td></tr>
+      <tr><td class="ust-num">⑥</td><td><strong>Steuersatz:</strong> 19% Regelsteuersatz oder 7% ermäßigt (§ 12 Abs.2)?</td></tr>
+      <tr><td class="ust-num">⑦</td><td><strong>Entstehung:</strong> § 13 Abs.1 Nr.1a — bei Soll-Besteuerung: Ablauf des VAZ der Ausführung</td></tr>
+      <tr><td class="ust-num">⑧</td><td><strong>Steuerschuldner:</strong> § 13a (Unternehmer) oder § 13b (Reverse Charge: Empfänger)?</td></tr>
+      <tr><td class="ust-num">⑨</td><td><strong>Vorsteuerabzug:</strong> § 15 Abs.1 UStG — Betrag + Zeitraum; ausgeschlossen bei § 15 Abs.2</td></tr>
+    </table>
+  </div>
+
+  <!-- Teil B: Leistungsort Entscheidungsbaum -->
+  <div class="coll" id="ust-ort">
+    <div class="coll-hd" style="--ac:#8e7faf" onclick="tog('ust-ort')">
+      <div class="coll-icon">🗺️</div>
+      <div class="coll-meta"><div class="coll-num">Schritt 2 — Entscheidungsbaum</div><div class="coll-title">Leistungsort: B2B vs. B2C + Sonderfälle</div></div>
+      <span class="toggle">▶</span>
+    </div>
+    <div class="coll-body">
+      <div class="schema-label blue">Leistungsort — sonstige Leistungen</div>
+      <div class="schema blue">IST DER EMPFÄNGER EIN UNTERNEHMER? (B2B)
+  → JA:  Empfängerort (§ 3a Abs.2 UStG)
+  → NEIN (B2C): Erbringerort (§ 3a Abs.1 UStG)
+
+AUSNAHMEN (immer besonderer Leistungsort):
+  Grundstücksleistungen: Grundstücksort (§ 3a Abs.3 Nr.1)
+  Restaurant/Catering:   Erbringungsort (§ 3a Abs.3 Nr.3b)
+  Eintrittsberechtigung: Veranstaltungsort (§ 3a Abs.3 Nr.5)
+  Kurzfristige Vermietung KFZ (≤30 Tage): Übergabeort
+
+FÜR LIEFERUNGEN (§ 3 Abs.6):
+  Beförderungs-/Versendungslieferung: Abgangsort
+  Ort-der-Lieferung = wo Beförderung beginnt</div>
+
+      <div class="schema-label" style="margin-top:14px">Innergemeinschaftliche Lieferung (§ 6a UStG)</div>
+      <div class="schema">Voraussetzungen:
+  ✓ Lieferung an Unternehmer in EU-Mitgliedstaat
+  ✓ Gegenstand physisch in anderen MS befördert
+  ✓ Empfänger hat gültige USt-IdNr.
+  ✓ Nachweispflichten: Gelangensbestätigung!
+
+Folge: STEUERFREI gem. § 4 Nr.1b UStG
+  (aber Vorsteuerabzug bleibt erhalten!)
+  
+Beim Empfänger: innergemeinschaftlicher Erwerb (§ 1a UStG)
+  → Empfänger schuldet USt im Bestimmungsland
+  → gleichzeitig Vorsteuerabzug (Nullsumme)</div>
+
+      <div class="schema-label" style="margin-top:14px">Ausfuhrlieferung (§ 6 UStG)</div>
+      <div class="schema">Voraussetzungen:
+  ✓ Lieferung in Drittland (außerhalb EU)
+  ✓ Umsatzsteuerliche Nachweise vorhanden
+
+Folge: STEUERFREI gem. § 4 Nr.1a UStG
+  (Vorsteuerabzug bleibt erhalten!)</div>
+
+      <div class="schema-label" style="margin-top:14px">Reverse Charge § 13b UStG</div>
+      <div class="schema">WANN greift § 13b?
+  • Sonstige Leistung von EU-/Drittland-Unternehmer
+  • Werklieferung/Werkleistung durch Ausländer
+  • Bauleistungen (§ 13b Abs.2 Nr.4)
+  • Gebäudereinigung
+  • Lieferung von Mobilfunkgeräten ≥ 5.000 €
+  • Handel mit CO₂-Zertifikaten
+
+FOLGE:
+  Leistungsempfänger = Steuerschuldner
+  Empfänger bucht: USt-Aufwand / USt-Verbindlichkeit
+  + gleichzeitig: Vorsteuer / Vorsteuer-Ford.
+  → Nettoeffekt NULL (wenn voll vorsteuerberechtigt)</div>
+    </div>
+  </div>
+
+  <!-- Teil C: 3 Praxisfälle USt -->
+  <div class="coll" id="ust-cases">
+    <div class="coll-hd" style="--ac:#8e7faf" onclick="tog('ust-cases')">
+      <div class="coll-icon">📝</div>
+      <div class="coll-meta"><div class="coll-num">3 Praxisfälle mit Musterlösung</div><div class="coll-title">Echte IHK-Fälle — USt vollständig gelöst</div></div>
+      <span class="toggle">▶</span>
+    </div>
+    <div class="coll-body">
+
+      <!-- Fall 1 -->
+      <div class="praxis">
+        <div class="praxis-hd">📋 Fall 1 — Werbeagentur B2B/B2C</div>
+        <div class="praxis-body">
+          Die in Bonn ansässige Werbe-GmbH erstellt im März 2022 einen Werbespot für:<br>
+          (a) Die Müller AG in Wien (österreichischer Unternehmer, USt-IdNr. vorhanden)<br>
+          (b) Privatperson Schulze aus Köln<br>
+          Rechnungsbetrag je 10.000 € netto.
+        </div>
+        <button class="sol-btn" onclick="toggleSol('ust1-sol')">✅ Musterlösung</button>
+        <div class="solution" id="ust1-sol">
+          <strong>Fall (a) — B2B nach Österreich:</strong>
+          <div class="schema green">① Leistungsart: sonstige Leistung (§ 3 Abs.9 UStG)
+② Leistungsort: § 3a Abs.2 UStG → Empfängerort = Wien (Österreich)
+③ Steuerbarkeit: NICHT steuerbar in Deutschland (Ort nicht im Inland)
+④–⑨: entfallen, da nicht steuerbar in DE
+
+→ Rechnung ohne deutsche USt
+→ Österreich: reverse charge beim Empfänger
+→ Hinweis: „Steuerschuldnerschaft des Leistungsempfängers"</div>
+          <br><strong>Fall (b) — B2C Inland:</strong>
+          <div class="schema green">① Leistungsart: sonstige Leistung (§ 3 Abs.9 UStG)
+② Leistungsort: § 3a Abs.1 UStG → Erbringerort = Bonn (Inland)
+③ Steuerbarkeit: steuerbar § 1 Abs.1 Nr.1 UStG
+④ Steuerpflicht: keine Befreiung → steuerpflichtig
+⑤ Bemessungsgrundlage: 10.000 € (§ 10 Abs.1 UStG)
+⑥ Steuersatz: 19% → USt = 1.900 €
+⑦ Entstehung: März 2022 (Ablauf VAZ)
+⑧ Steuerschuldner: Werbe-GmbH (§ 13a Abs.1 Nr.1 UStG)
+⑨ Vorsteuer: Schulze kann NICHT abziehen (Privatperson!)</div>
+        </div>
+      </div>
+
+      <!-- Fall 2 -->
+      <div class="praxis">
+        <div class="praxis-hd">📋 Fall 2 — Firmenwagen (Umsatzsteuer)</div>
+        <div class="praxis-body">
+          Die Software GmbH überlässt Geschäftsführer Müller einen Firmenwagen (Bruttolistenpreis 50.000 €) auch zur Privatnutzung. Müller führt kein Fahrtenbuch. Tatsächliche Kosten p.a. 12.000 € netto + 2.280 € USt (19%). Privatanteil nach 1%-Methode: 6.000 € / Jahr.
+        </div>
+        <button class="sol-btn" onclick="toggleSol('ust2-sol')">✅ Musterlösung</button>
+        <div class="solution" id="ust2-sol">
+          <div class="schema green">Umsatzsteuerliche Behandlung:
+  
+① Leistungsart: entgeltliche sonstige Leistung (Privatnutzung)
+② Ort: Erbringerort = Inland
+③ Steuerbar: ja (§ 1 Abs.1 Nr.1 UStG)
+④ Steuerpflichtig: ja (keine Befreiung)
+⑤ Bemessungsgrundlage:
+   Methode A (1%-Regelung): 80/100 × Privatanteil
+   = Kfz-Kosten × Privatanteil-Quote
+   = 12.000 € × (6.000/12.000) = 6.000 € netto
+   ODER: Mindest-BMG = 1% × 50.000 × 12 = 6.000 €
+⑥ Steuersatz: 19% → USt = 1.140 €
+⑦ Entstehung: monatlich bei Leistungsausführung
+⑧ Schuldner: Software GmbH
+⑨ Vorsteuer: Vorsteuer aus Kfz-Kosten abzugsfähig
+   (soweit keine Ausschlüsse nach § 15 Abs.1a)</div>
+        </div>
+      </div>
+
+      <!-- Fall 3 -->
+      <div class="praxis">
+        <div class="praxis-hd">📋 Fall 3 — Haftungsvergütung KG (USt)</div>
+        <div class="praxis-body">
+          Die Cloud Verwaltungs-GmbH (Komplementärin der Cloud GmbH & Co. KG) erhält für ihre Haftungsübernahme laut Gesellschaftsvertrag eine jährliche Vergütung von 18.000 € zzgl. gesetzlich geschuldeter USt. Es wurden keine weiteren Umsätze erzielt. Die GmbH hat keinen Antrag auf Organschaft gestellt.
+        </div>
+        <button class="sol-btn" onclick="toggleSol('ust3-sol')">✅ Musterlösung</button>
+        <div class="solution" id="ust3-sol">
+          <div class="schema green">① Leistungsart: sonstige Leistung (Haftungsübernahme = Garantieleistung)
+② Leistungsort: § 3a Abs.2 → Empfänger (Cloud KG) ist Unternehmer
+   → Empfängerort = Inland (Bonn)
+③ Steuerbar: ja (§ 1 Abs.1 Nr.1 UStG)
+④ Steuerpflicht: keine Befreiung nach § 4 UStG
+⑤ Bemessungsgrundlage: 18.000 € (§ 10 Abs.1 UStG)
+⑥ Steuersatz: 19% → USt = 3.420 €
+⑦ Entstehung: Ablauf des VAZ der Leistungsausführung
+⑧ Schuldner: Cloud Verwaltungs-GmbH (§ 13a UStG)
+   (kein Reverse Charge da inländischer Leistungserbringer)
+⑨ Vorsteuer: Cloud KG kann 3.420 € als Vorsteuer abziehen
+   (soweit unternehmerisch tätig)</div>
+          <div class="box box-info" style="margin-top:8px"><i>ℹ️</i><span>Unternehmereignschaft der Verwaltungs-GmbH: auch wenn nur Haftungsvergütungen erzielt werden, ist die GmbH Unternehmerin, da sie nachhaltig Leistungen gegen Entgelt erbringt (§ 2 UStG).</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════
+     BLOCK 2 — KLASSISCHE FALLSTRICKE
+══════════════════════════════════ -->
+<section class="section" id="s-traps">
+<div class="sec-hd">
+  <span class="step-lbl">🪤 Block 2 — Klassische Fallstricke</span>
+  <h2>KSt/ESt & Personengesellschaften</h2>
+  <p>Hier verlieren die meisten Kandidaten 10–15 Punkte. Wer die Logik versteht, gewinnt sie zurück.</p>
+</div>
+
+<!-- ══ KÖRPERSCHAFTSTEUER / vGA ══ -->
+<div class="card">
+  <div class="prio prio-high">🔥 Priorität 1 · Aufgabe 2 — ~10 Punkte</div>
+  <div class="card-title">🏢 Körperschaftsteuer & vGA</div>
+  <div class="card-sub">§ 8 Abs.3 KStG · § 8b KStG · § 3 Nr.40 EStG · Teileinkünfteverfahren</div>
+
+  <!-- vGA vollständig -->
+  <div class="coll" id="vga-full">
+    <div class="coll-hd" style="--ac:#5f9ea0" onclick="tog('vga-full')">
+      <div class="coll-icon">🔄</div>
+      <div class="coll-meta"><div class="coll-num">Verdeckte Gewinnausschüttung (vGA)</div><div class="coll-title">Vollständige Logik + Berechnung</div></div>
+      <span class="toggle">▶</span>
+    </div>
+    <div class="coll-body">
+      <div class="schema-label">Was ist eine vGA?</div>
+      <div class="box box-info"><i>📖</i><span>Eine vGA liegt vor, wenn eine GmbH einem Gesellschafter einen Vorteil gewährt, den sie einem fremden Dritten nicht gewährt hätte. Die GmbH hat keine Einkunftserzielungsabsicht.</span></div>
+
+      <div class="schema-label" style="margin-top:12px">Typische vGA-Fälle</div>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <tr><th>Fall</th><th>vGA-Indiz</th></tr>
+          <tr><td>Geschäftsführergehalt zu hoch</td><td>Branchenvergleich überschritten</td></tr>
+          <tr><td>Zinsloses/zinsgünstiges Darlehen</td><td>Fremdüblicher Zinssatz fehlt</td></tr>
+          <tr><td>Unangemessene Miete an GesGes.</td><td>Marktmiete unterschritten</td></tr>
+          <tr><td>Vermögensvorteil ohne Gegenleistung</td><td>Kein Drittvergleich</td></tr>
+        </table>
+      </div>
+
+      <div class="schema-label" style="margin-top:12px">Steuerliche Behandlung — 3 Ebenen</div>
+      <div class="schema">EBENE 1 — Die GmbH selbst:
+  Außerbilanzielle HINZURECHNUNG des vGA-Betrags
+  zum körperschaftsteuerlichen Einkommen
+  (nicht als Betriebsausgabe abziehbar)
+
+EBENE 2 — Gesellschafter (natürliche Person):
+  vGA = Kapitalertrag (§ 20 Abs.1 Nr.1 EStG)
+  Besteuerung:
+  Option A: Abgeltungsteuer 25% + SolZ 5,5%
+  Option B: Teileinkünfteverfahren § 3 Nr.40 EStG:
+    → 40% steuerfrei, 60% mit persönl. Steuersatz
+
+EBENE 3 — GewSt der GmbH:
+  vGA erhöht den Gewinn → Gewerbeertrag steigt
+  ABER: Gewinnausschüttung ≥ 15% Beteiligung
+  → Kürzung § 9 Nr.2a GewStG</div>
+
+      <!-- Vollständiges Zahlenbeispiel vGA -->
+      <div class="schema-label green" style="margin-top:12px">Vollständiges Zahlenbeispiel</div>
+      <div class="schema green">Sachverhalt:
+  GmbH zahlt GF-Müller (100%-Gesellschafter)
+  Gehalt: 450.000 € (branchenüblich: 280.000 €)
+  → vGA = 170.000 €
+  Steuersatz GmbH: KSt 15% + SolZ 5,5%
+  Persönlicher Steuersatz Müller: 42%
+
+Auf Ebene GmbH:
+  Körperschaftsteuer auf vGA:
+  170.000 × 15% = 25.500 €
+  SolZ: 25.500 × 5,5% = 1.402,50 €
+
+Auf Ebene Müller (Teileinkünfteverfahren):
+  60% × 170.000 = 102.000 € steuerpflichtig
+  ESt: 102.000 × 42% = 42.840 €
+  
+  ODER Abgeltungsteuer:
+  170.000 × 25% = 42.500 €
+  SolZ: 42.500 × 5,5% = 2.337,50 €
+  
+Einbehaltene KapESt (§ 43 EStG):
+  170.000 × 25% = 42.500 € (vorläufig)
+  → anzurechnen auf ESt-Schuld</div>
+    </div>
+  </div>
+
+  <!-- § 8b KStG -->
+  <div class="coll" id="kst-8b">
+    <div class="coll-hd" style="--ac:#5f9ea0" onclick="tog('kst-8b')">
+      <div class="coll-icon">💯</div>
+      <div class="coll-meta"><div class="coll-num">§ 8b KStG — Die 95%-Regel</div><div class="coll-title">Beteiligungserträge bei Kapitalgesellschaften</div></div>
+      <span class="toggle">▶</span>
+    </div>
+    <div class="coll-body">
+      <div class="schema">VORAUSSETZUNG: Empfänger ist Kapitalgesellschaft
+Beteiligungs-% spielt bei § 8b KEINE Rolle!
+
+§ 8b Abs.1 KStG — Dividenden:
+  95% der Dividende steuerfrei
+  5% pauschal als nichtabzugsfähige BA
+  (§ 8b Abs.5 KStG)
+
+§ 8b Abs.2 KStG — Veräußerungsgewinne:
+  95% des Gewinns steuerfrei
+  5% pauschal BA
+
+GEWERBESTEUER:
+  § 9 Nr.2a GewStG: Kürzung nur bei ≥ 15% Beteiligung!
+  (Achtung: GewSt-Recht weicht von KSt ab!)</div>
+
+      <div class="schema-label green">Beispiel</div>
+      <div class="schema green">Software GmbH hält 20% an Goldmaster GmbH.
+Dividende 2022: 100.000 €
+
+Körperschaftsteuer (§ 8b Abs.1):
+  Steuerfreier Anteil: 95.000 €
+  Nichtabzugsfähige BA: 5.000 € (steuerpflichtig)
+  KSt auf 5.000 €: 5.000 × 15% = 750 €
+
+Gewerbesteuer (§ 9 Nr.2a):
+  20% ≥ 15% → Kürzung: 100.000 €
+  (volle Kürzung, 5%-Regelung gilt nicht hier!)
+  
+  Netto-Steuerbelastung der Dividende:
+  KSt: 750 € + SolZ 41,25 €
+  GewSt: 0 € (vollständige Kürzung)</div>
+    </div>
+  </div>
+
+  <!-- Teileinkünfteverfahren -->
+  <div class="coll" id="teileinku">
+    <div class="coll-hd" style="--ac:#5f9ea0" onclick="tog('teileinku')">
+      <div class="coll-icon">✂️</div>
+      <div class="coll-meta"><div class="coll-num">§ 3 Nr.40 EStG</div><div class="coll-title">Teileinkünfteverfahren — natürliche Personen</div></div>
+      <span class="toggle">▶</span>
+    </div>
+    <div class="coll-body">
+      <div class="schema">Gilt für: natürliche Personen (nicht Kapitalgesellschaften!)
+Voraussetzung: Beteiligung im Betriebsvermögen
+  ODER Antrag bei ≥ 25% Beteiligung im PV (§ 32d Abs.2)
+
+Systematik:
+  40% der Einnahmen → steuerfrei (§ 3 Nr.40 EStG)
+  60% der Einnahmen → ESt-pflichtig mit persönl. Tarif
+  
+  60% der Ausgaben → abziehbar (§ 3c Abs.2 EStG)
+  40% der Ausgaben → nicht abziehbar
+
+Abgeltungsteuer (Alternative im PV):
+  Pauschal 25% auf den vollen Betrag
+  Kein Werbungskostenabzug (außer Sparer-PB 1.000 €)</div>
+
+      <div class="schema-label green">Vergleich: TEV vs. Abgeltungsteuer</div>
+      <div class="schema green">Dividende 50.000 €, persönl. Steuersatz 42%
+
+Teileinkünfteverfahren:
+  60% × 50.000 = 30.000 € steuerpflichtig
+  30.000 × 42% = 12.600 € ESt
+
+Abgeltungsteuer:
+  50.000 × 25% = 12.500 € ESt (+SolZ)
+
+→ Bei hohem persönl. Steuersatz (>25%):
+  Abgeltungsteuer oft günstiger!
+→ Bei hohen abziehbaren Werbungskosten:
+  TEV kann günstiger sein</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ KG/OHG GEWINNVERTEILUNG ══ -->
+<div class="card">
+  <div class="prio prio-high">🔥 Priorität 1 · Aufgabe 3 — ~16 Punkte</div>
+  <div class="card-title">🤝 Personengesellschaft: Gewinnverteilung</div>
+  <div class="card-sub">§ 15 Abs.1 Nr.2 EStG · Sondervergütungen · Sonderbilanz · Mitunternehmerschaft</div>
+
+  <div class="coll" id="kg-schema">
+    <div class="coll-hd" style="--ac:#c47b7b" onclick="tog('kg-schema')">
+      <div class="coll-icon">📊</div>
+      <div class="coll-meta"><div class="coll-num">Vollständiges Schema + Beispiel</div><div class="coll-title">KG-Gewinnverteilung von A bis Z</div></div>
+      <span class="toggle">▶</span>
+    </div>
+    <div class="coll-body">
+      <div class="schema">SCHEMA: Steuerliche Gewinnverteilung KG
+
+SCHRITT 1: Ausgangspunkt
+  Jahresüberschuss lt. HB:           XXX.XXX €
+
+SCHRITT 2: Steuerbilanz-Korrekturen
+  ± HB→StB Überleitungsposten        ± X.XXX €
+  = Steuerbilanzgewinn               XXX.XXX €
+
+SCHRITT 3: Sondervergütungen hinzurechnen
+  (gem. § 15 Abs.1 Nr.2 EStG)
+  + Haftungsvergütung Komplementär   + X.XXX €
+  + Geschäftsführervergütung         + X.XXX €
+  + Zinsen für Gesellschafterdarlehen+ X.XXX €
+  + Miete von Gesellschaftern        + X.XXX €
+  = Gesamtgewinn der Mitunternehmerschaft
+
+SCHRITT 4: Verteilung
+  A) Vorabvergütungen zuordnen:
+     Jeder Gesellschafter bekommt sein SV
+  B) Verbleibenden Rest nach Quoten:
+     Gesellschafter A (60%): XX.XXX €
+     Gesellschafter B (40%): XX.XXX €
+
+SCHRITT 5: Sonderbetriebseinnahmen/-ausgaben
+  Jeder Gesellschafter hat eigene Sonderbilanz</div>
+
+      <div class="schema-label green" style="margin-top:12px">Vollständiges Zahlenbeispiel</div>
+      <div class="schema green">Cloud GmbH & Co. KG — Geschäftsjahr 2022:
+
+Mitunternehmer:
+  Werner Wolke (KommanditistW):  80%
+  Julia Wolke (Kommanditistin):  15%
+  Cloud-VerwGmbH (Komplementär):  5% (+ Haftung)
+
+Daten:
+  JÜ lt. HB:                  1.400.000 €
+  Überleitung HB→StB:           + 80.000 €
+  Haftungsvergütung VerwGmbH:   10.000 €
+  GF-Vergütung Müller (ext.):  250.000 € (Betriebsausgabe)
+  Mieteinnahme Julia (Grundstück): 12.000 €/Jahr
+  
+LÖSUNG:
+
+Steuerbilanzgewinn:          1.480.000 €
++ Haftungsvergütung:           +10.000 €
++ Grundstücksmiete Julia:      +12.000 €
+  (Sonderbetriebseinnahme!)
+= Gesamtgewinn:              1.502.000 €
+
+Vorabvergütungen:
+  Cloud-VerwGmbH (Haftung):    -10.000 €
+  Julia (Miete):               -12.000 €
+= Restgewinn:                1.480.000 €
+
+Verteilung Restgewinn:
+  Werner (80%):               1.184.000 €
+  Julia (15%):                  222.000 €
+  Cloud-VerwGmbH (5%):          74.000 €
+
+Gesamtanteil je Gesellschafter:
+  Werner Wolke:               1.184.000 €  (nur Restanteil)
+  Julia Wolke:                  234.000 €  (222k + 12k SB)
+  Cloud-VerwGmbH:                84.000 €  (74k + 10k SV)</div>
+
+      <div class="box box-warn"><i>⚡</i><span><strong>Wichtig:</strong> Die GF-Vergütung von Müller (externer Dritter) ist normale Betriebsausgabe — KEINE Sondervergütung. Sondervergütungen entstehen nur bei Leistungen von Gesellschaftern an die KG!</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════
+     BLOCK 3 — SCHNELLE PUNKTE
+══════════════════════════════════ -->
+<section class="section" id="s-quick">
+<div class="sec-hd">
+  <span class="step-lbl">⚡ Block 3 — Schnelle Punkte</span>
+  <h2>AO + Kostenrechnung</h2>
+  <p>Klare Schemata, wenig Rechenaufwand — hier Punkte sichern!</p>
+</div>
+
+<!-- ══ ABGABENORDNUNG ══ -->
+<div class="card">
+  <div class="prio prio-med">📅 Priorität 2 · Aufgabe 4 — ~8 Punkte</div>
+  <div class="card-title">📅 Abgabenordnung — Fristen & Berichtigung</div>
+  <div class="card-sub">§§ 169–171 AO · § 173 AO · § 175 AO · § 129 AO</div>
+
+  <!-- Timeline visualisierung -->
+  <div class="schema-label">Verjährungs-Timeline — Beispiel USt 2019</div>
+  <div class="tl">
+    <div class="tl-row"><div class="tl-dot" style="background:#6b8faf"></div><div class="tl-r"><div class="tl-yr">01.01.2019</div><div class="tl-card"><div class="tl-title">Steuer entsteht (§ 38 AO)</div>USt-Schuld für 2019 entsteht.</div></div></div>
+    <div class="tl-row"><div class="tl-dot" style="background:#c9a96e"></div><div class="tl-r"><div class="tl-yr">31.12.2019 → 31.12.2020</div><div class="tl-card"><div class="tl-title">Anlaufhemmung § 170 Abs.2</div>Frist beginnt erst nach Abgabe der Erklärung. Wenn Erklärung am 15.05.2020 abgegeben → Frist läuft ab 31.12.2020.</div></div></div>
+    <div class="tl-row"><div class="tl-dot" style="background:#7a9e8e"></div><div class="tl-r"><div class="tl-yr">31.12.2024</div><div class="tl-card"><div class="tl-title">Ablauf Regelverjährung (§ 169 Abs.2 Nr.2)</div>4 Jahre nach Ende des Jahres der Abgabe (2020 + 4 = 2024). Ab 01.01.2025 nicht mehr änderbar!</div></div></div>
+    <div class="tl-row"><div class="tl-dot" style="background:#c47b7b"></div><div class="tl-r"><div class="tl-yr">Ausnahme: Bis 31.12.2029</div><div class="tl-card"><div class="tl-title">Verlängerte Frist bei Steuerhinterziehung (§ 169 Abs.2 Nr.1)</div>10 Jahre bei vorsätzlicher Steuerhinterziehung!</div></div></div>
+  </div>
+
+  <div class="coll" id="ao-detail">
+    <div class="coll-hd" style="--ac:#8e7faf" onclick="tog('ao-detail')">
+      <div class="coll-icon">📋</div>
+      <div class="coll-meta"><div class="coll-num">Änderungsvorschriften</div><div class="coll-title">Wann kann ein Bescheid noch geändert werden?</div></div>
+      <span class="toggle">▶</span>
+    </div>
+    <div class="coll-body">
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <tr><th>§</th><th>Voraussetzung</th><th>Zu Gunsten/Ungunsten</th></tr>
+          <tr><td><span class="tag t-ao">§ 173 Abs.1 Nr.1</span></td><td>Neue Tatsachen → höhere Steuer</td><td>Zu Ungunsten (FA)</td></tr>
+          <tr><td><span class="tag t-ao">§ 173 Abs.1 Nr.2</span></td><td>Neue Tatsachen → niedrigere Steuer + kein grobes Verschulden</td><td>Zu Gunsten (Stpfl.)</td></tr>
+          <tr><td><span class="tag t-ao">§ 175 Abs.1 Nr.1</span></td><td>Grundlagenbescheid erlassen/geändert</td><td>Beide Richtungen</td></tr>
+          <tr><td><span class="tag t-ao">§ 175 Abs.1 Nr.2</span></td><td>Rückwirkendes Ereignis</td><td>Beide Richtungen</td></tr>
+          <tr><td><span class="tag t-ao">§ 129</span></td><td>Offensichtliche Unrichtigkeit (Schreib-/Rechenfehler)</td><td>Beide Richtungen</td></tr>
+          <tr><td><span class="tag t-ao">§ 164</span></td><td>Bescheid unter Vorbehalt der Nachprüfung</td><td>Jederzeit</td></tr>
+        </table>
+      </div>
+
+      <div class="schema-label" style="margin-top:12px">Praxis-Beispiel mit Datumsangaben</div>
+      <div class="schema">Sachverhalt (typische IHK-Aufgabe):
+  USt-Jahreserklärung 2017 wurde am 15.03.2018 eingereicht.
+  FA erlässt Steuerbescheid am 10.12.2018.
+  Im November 2022 stellt FA einen Fehler fest.
+
+Frage: Kann der Bescheid noch geändert werden?
+
+Lösung:
+  Steuerentstehung: 2017
+  Abgabe der Erklärung: 15.03.2018
+  → Anlaufhemmung § 170 Abs.2: Frist beginnt 31.12.2018
+  → 4 Jahre Regelverjährung: Ablauf 31.12.2022
+  
+  November 2022: NOCH innerhalb der Frist!
+  
+  Änderungsvorschrift:
+  Falls FA neue Tatsachen entdeckt hat:
+  → § 173 Abs.1 Nr.1 AO (zu Ungunsten des Stpfl.)
+  
+  Falls Schreibfehler im Bescheid:
+  → § 129 AO (jederzeit, solange nicht verjährt)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ KOSTENRECHNUNG ══ -->
+<div class="card">
+  <div class="prio prio-med">🧮 Priorität 2 · Aufgaben 6+7 — ~28 Punkte</div>
+  <div class="card-title">🧮 Kalkulation & Plankostenrechnung</div>
+  <div class="card-sub">Zuschlagskalkulation · Rückwärtskalkulation · Flexible Plankostenrechnung · Abweichungsanalyse</div>
+
+  <div class="coll" id="kalk-full">
+    <div class="coll-hd" style="--ac:#7a9e8e" onclick="tog('kalk-full')">
+      <div class="coll-icon">📐</div>
+      <div class="coll-meta"><div class="coll-num">Kalkulation — vollständiges Schema</div><div class="coll-title">Vorwärts- und Rückwärtskalkulation</div></div>
+      <span class="toggle">▶</span>
+    </div>
+    <div class="coll-body">
+      <div class="schema">VORWÄRTSKALKULATION:
+  Fertigungsmaterial (FM)
++ Materialgemeinkosten (MGK% auf FM)
+= MATERIALKOSTEN
++ Fertigungslöhne (FL)
++ Fertigungsgemeinkosten (FGK% auf FL)
+= FERTIGUNGSKOSTEN
+= HERSTELLKOSTEN (HK)
++ Verwaltungs-GK (VwGK% auf HK)
++ Vertriebs-GK (VtGK% auf HK)
++ Sondereinzelkosten des Vertriebs
+= SELBSTKOSTEN
++ Gewinnzuschlag%
+= Nettoverkaufspreis (netto)
+– Kundenrabatt%
+– Kundenskonto%
+= Nettoerlös / Rechnungsbetrag (netto)
+× 1,19 = Bruttopreis
+
+RÜCKWÄRTSKALKULATION (Target Costing):
+  Bruttomarktpreis ÷ 1,19 = Netto-Zielpreis
+– Gewinnzuschlag% → Ziel-Selbstkosten
+  Von Selbstkosten → Herstellkosten ableiten
+  Von HK → max. Fertigungs-Einzelkosten berechnen</div>
+
+      <div class="schema-label green" style="margin-top:12px">Praxisbeispiel Rückwärtskalkulation</div>
+      <div class="schema green">Aufgabe: Marktpreis 4.998 € brutto.
+Ziel-Nettorechnungspreis = ?
+Daten: Kundenskonto 2%, Kundenrabatt 20%,
+       VwGK 15%, VtGK 8%, GewinnZ 18% auf SK
+
+Schritt 1: Netto-Listenpreis
+  4.998 ÷ 1,19 = 4.200 € (gerundet)
+
+Schritt 2: Nettoerlös nach Rabatt/Skonto
+  ./. Skonto: 4.200 × 98% = 4.116 €
+  Wait: 4.200 / (1 + 0,02/(1-0,02)) ... 
+  Vereinfacht: 4.200 × (1 – 0,02) = 4.116 €
+  ./. Rabatt: 4.116 / (1 – 0,20) nein...
+  
+  Richtig (von oben nach unten rechnen):
+  Zielerlös: 4.200 × (1 – 0,02) × (1 – 0,20)
+  = 4.200 × 0,98 × 0,80 = 3.292,80 €
+
+Schritt 3: Selbstkosten
+  SK × (1 + 0,18) = 3.292,80 €
+  SK = 3.292,80 / 1,18 = 2.790,51 €
+
+Schritt 4: Herstellkosten
+  HK × (1 + 0,15 + 0,08) = 2.790,51 €
+  HK = 2.790,51 / 1,23 = 2.268,71 €</div>
+    </div>
+  </div>
+
+  <div class="coll" id="plan-kost">
+    <div class="coll-hd" style="--ac:#5f9ea0" onclick="tog('plan-kost')">
+      <div class="coll-icon">📈</div>
+      <div class="coll-meta"><div class="coll-num">Flexible Plankostenrechnung</div><div class="coll-title">Abweichungsanalyse vollständig</div></div>
+      <span class="toggle">▶</span>
+    </div>
+    <div class="coll-body">
+      <div class="schema">GRUNDBEGRIFFE:
+  Variator: Grad der Kostenveränderlichkeit
+  0 = vollkommen fix (Abschreibung, Gehalt)
+  10 = vollkommen variabel (Material)
+
+PLANKOSTEN bei Istbeschäftigung:
+  Kpist = Kfix + Kvar × (xist / xplan)
+
+ABWEICHUNGEN:
+  Verbrauchsabweichung (VA):
+  VA = Kist – Kpist
+  (+) = unwirtschaftlich, (–) = wirtschaftlich
+
+  Beschäftigungsabweichung (BA):
+  BA = Kpist – Kverr
+  Kverr = Plankostensatz × Ist-Menge
+  (+) = Unterbeschäftigung (Leerkosten)</div>
+
+      <div class="schema-label green" style="margin-top:12px">Vollständiges Zahlenbeispiel</div>
+      <div class="schema green">Planbeschäftigung: 1.200 Stück
+Istbeschäftigung: 1.320 Stück (110%)
+
+Kostenstelle Fertigung:
+                    Plan(1200)  Var  Istkosten
+Fertigungslöhne:    336.000     10   369.600
+Gehälter:            82.000      0    82.000
+Hilfsstoffe:        105.600     10   118.600
+Energiekosten:       60.000      0    60.000
+Abschreibungen:      60.000      0    62.000
+Sonstige:           288.000     5,0  312.000
+Summe:              931.600         1.004.200
+
+LÖSUNG:
+
+Plankosten bei Istbeschäftigung (Kpist):
+Fertigungslöhne:  82.000fix + 254.000var×(1320/1200)
+                = 0 + 336.000 × 1,10 = 369.600 ✓
+Gehälter: 82.000 fix = 82.000 ✓
+Hilfsstoffe: 0 + 105.600 × 1,10 = 116.160
+Energie: 60.000 fix = 60.000 ✓
+Abschr.: 60.000 fix = 60.000
+Sonstige: 50% fix=144.000 + 50% var=144.000×1,10
+         = 144.000 + 158.400 = 302.400
+Kpist gesamt ≈ 990.160
+
+Plankostensatz: 931.600 / 1.200 = 776,33 €/St.
+Verrechnete Plankosten: 776,33 × 1.320 = 1.024.760
+
+Verbrauchsabweichung: 1.004.200 – 990.160 = +14.040 €
+→ unwirtschaftlich!
+
+Beschäftigungsabweichung: 990.160 – 1.024.760 = –34.600 €
+→ Überbeschäftigung (Mehrleistung!)</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════
+     BLOCK 4 — PRÜFUNGSTRAINING
+══════════════════════════════════ -->
+<section class="section" id="s-training">
+<div class="sec-hd">
+  <span class="step-lbl">🎯 Block 4 — Prüfungstraining</span>
+  <h2>5 Prüfungsfälle simulieren</h2>
+  <p>IHK-Stil: Sachverhalt lesen → selbst lösen → Musterlösung vergleichen.</p>
+</div>
+
+<!-- Fall 1 -->
+<div class="card">
+  <div class="prio prio-high">Fall 1 · GewSt · 10 Punkte</div>
+  <div class="card-title">🏙️ Prüfungsfall: Gewerbesteuer-Ermittlung</div>
+  <div class="praxis">
+    <div class="praxis-hd">📋 Sachverhalt</div>
+    <div class="praxis-body">
+      Die <strong>Polster Möbel AG</strong> (Hebesatz Bonn: 490%) hat für 2022:<br><br>
+      • Jahresüberschuss lt. HB: <strong>2.850.000 €</strong><br>
+      • Überleitung HB→StB: <strong>+124.000 €</strong><br>
+      • Zinsen für langfristiges Bankdarlehen: <strong>85.000 €</strong><br>
+      • Leasingraten für Produktionsmaschinen (bewegl. WG): <strong>96.000 €</strong><br>
+      • Miete Lagerhalle (unbewgl. WG): <strong>120.000 €</strong><br>
+      • Dividende aus 12%-Beteiligung an Zulieferer GmbH: <strong>30.000 €</strong><br>
+      • Spende ans Deutsche Rote Kreuz: <strong>8.000 €</strong><br>
+      • GewSt-Vorauszahlungen als BA gebucht: <strong>180.000 €</strong><br>
+      • Körperschaftsteuer-Vorauszahlungen als BA gebucht: <strong>150.000 €</strong><br><br>
+      <strong>Ermitteln Sie den Steuermessbetrag und die Gewerbesteuer 2022.</strong>
+    </div>
+    <button class="sol-btn" onclick="toggleSol('fall1-sol')">✅ Musterlösung anzeigen</button>
+    <div class="solution" id="fall1-sol">
+      <div class="schema green">Gewinn lt. StB:
+  JÜ lt. HB:                    2.850.000 €
+  + Überleitung HB→StB:          + 124.000 €
+  = Steuerbilanzgewinn:          2.974.000 €
+
+Außerbilanzielle Korrekturen:
+  + GewSt-VZ (§ 4 Abs.5b EStG): + 180.000 €
+  + KSt-VZ (§ 10 Nr.2 KStG):    + 150.000 €
+  = Korrigierter Gewinn:         3.304.000 €
+
++ Hinzurechnungen § 8 GewStG:
+  Zinsen: 85.000 × 25%:          + 21.250 €
+  (85.000 < 100.000 € FB → voller Abzug FB möglich
+   NEIN: FB gilt nur wenn Gesamtbetrag > 100.000!)
+  Leasing bew.: 96.000×1/5×25%: + 4.800 €
+  Miete unbew.: 120.000×1/2×25%:+ 15.000 €
+  Spende § 8 Nr.9:               + 8.000 €
+
+– Kürzungen § 9 GewStG:
+  Beteiligung 12% < 15% →       KEINE Kürzung!
+  (§ 9 Nr.2a verlangt ≥ 15%!)
+  Spende § 9 Nr.5 bis HöchstB:  – 8.000 €
+
+= Gewerbeertrag:                3.345.050 €
+  (auf 100 € abrunden):         3.345.000 €
+
+Freibetrag: NEIN (AG = Kapitalgesellschaft!)
+
+× Steuermesszahl 3,5%:           117.075 €
+× Hebesatz 490%:                  573.667,50 €
+= Gewerbesteuer:                  573.667,50 €</div>
+      <div class="box box-warn"><i>⚡</i><span><strong>Häufigster Fehler:</strong> 12% Beteiligung → KEINE GewSt-Kürzung nach § 9 Nr.2a! Die Mindestbeteiligung beträgt 15%. Bei § 8b KStG hingegen spielt die Quote keine Rolle.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Fall 2 -->
+<div class="card">
+  <div class="prio prio-high">Fall 2 · Umsatzsteuer · 8 Punkte</div>
+  <div class="card-title">🏪 Prüfungsfall: 3 USt-Sachverhalte</div>
+  <div class="praxis">
+    <div class="praxis-hd">📋 Sachverhalt</div>
+    <div class="praxis-body">
+      Die <strong>Hardware AG</strong> in Bonn hatte im Jahr 2022 folgende Umsätze:<br><br>
+      <strong>SV 1:</strong> Liefert Computerchips für 50.000 € an die Beta Corp. in Boston/USA. Die Ware wird per Schiff von Hamburg nach New York verschifft.<br><br>
+      <strong>SV 2:</strong> Erbringt IT-Wartungsleistungen für 20.000 € an die Alpha AG in Zürich (CH). Alpha ist ein Unternehmer mit Schweizer UID-Nummer.<br><br>
+      <strong>SV 3:</strong> Verkauft 500 gebrauchte Bürostühle für je 80 € (netto) an Privatpersonen auf einer Messe in München.<br><br>
+      <strong>Beurteilen Sie die drei Sachverhalte umsatzsteuerlich nach dem 9-Punkte-Schema.</strong>
+    </div>
+    <button class="sol-btn" onclick="toggleSol('fall2-sol')">✅ Musterlösung anzeigen</button>
+    <div class="solution" id="fall2-sol">
+      <div class="schema green">SV 1 — Ausfuhrlieferung USA:
+① Lieferung (§ 3 Abs.1 UStG)
+② Leistungsort: Hamburg (Beginn der Beförderung, § 3 Abs.6)
+③ Steuerbar: ja (§ 1 Abs.1 Nr.1 UStG)
+④ Steuerbefreiung: § 4 Nr.1a UStG → STEUERFREI!
+   (Ausfuhrlieferung ins Drittland = USA)
+⑤–⑧: entfallen (steuerfrei)
+⑨ Vorsteuerabzug: Hardware AG kann trotzdem
+   Vorsteuer aus Einkäufen abziehen (§ 15 Abs.3 Nr.1)
+
+SV 2 — Dienstleistung Schweiz (B2B):
+① Sonstige Leistung (§ 3 Abs.9 UStG)
+② Leistungsort: § 3a Abs.2 → Empfängerort = Zürich (CH)
+③ Steuerbar: NICHT steuerbar in Deutschland
+   (Ort nicht im Inland)
+→ Keine deutsche USt
+→ Ggf. Schweizer Steuer (Reverse Charge CH)
+
+SV 3 — Bürostühle an Privatpersonen:
+① Lieferung (§ 3 Abs.1 UStG)
+② Leistungsort: München (§ 3 Abs.6, Beförderung beginnt dort)
+③ Steuerbar: ja (§ 1 Abs.1 Nr.1 UStG)
+④ Keine Steuerbefreiung
+⑤ BMG: 500 × 80 = 40.000 € (§ 10 Abs.1 UStG)
+⑥ Steuersatz: 19% → USt = 7.600 €
+⑦ Entstehung: Ablauf VAZ der Lieferung
+⑧ Schuldner: Hardware AG (§ 13a UStG)
+⑨ VSt: Privatpersonen können NICHT abziehen</div>
+    </div>
+  </div>
+</div>
+
+<!-- Fall 3 -->
+<div class="card">
+  <div class="prio prio-med">Fall 3 · KG-Gewinnverteilung · 12 Punkte</div>
+  <div class="card-title">🤝 Prüfungsfall: Steuerliche Gewinnverteilung KG</div>
+  <div class="praxis">
+    <div class="praxis-hd">📋 Sachverhalt</div>
+    <div class="praxis-body">
+      Die <strong>Mübelhaus GmbH & Co. KG</strong> weist für 2022 einen JÜ lt. HB von <strong>1.400.000 €</strong> aus. Gesellschafter:<br><br>
+      • <strong>Renate Polster</strong> (Kommanditistin, 95%)<br>
+      • <strong>Polster Verwaltungs-GmbH</strong> (Komplementärin, 5%)<br><br>
+      Folgende Sachverhalte sind zu berücksichtigen:<br><br>
+      <strong>SV 1:</strong> Haftungsvergütung für Verwaltungs-GmbH: 18.000 € zzgl. USt (im JÜ als BA enthalten)<br>
+      <strong>SV 2:</strong> Renate Polster vermietet seit Jahren ein Grundstück an die KG für 1.000 €/Monat. Die Miete ist im JÜ als BA erfasst.<br>
+      <strong>SV 3:</strong> GF Michael Polster (Sohn, kein Gesellschafter) erhält Geschäftsführervergütung 250.000 € (im JÜ erfasst).<br><br>
+      <em>Überleitung HB→StB: +0. Auf GewSt und USt ist nicht einzugehen.</em><br><br>
+      <strong>Ermitteln Sie den steuerlichen Gewinnanteil jedes Mitunternehmers.</strong>
+    </div>
+    <button class="sol-btn" onclick="toggleSol('fall3-sol')">✅ Musterlösung anzeigen</button>
+    <div class="solution" id="fall3-sol">
+      <div class="schema green">Steuerbilanzgewinn lt. HB:          1.400.000 €
+
+Sondervergütungen hinzurechnen (§ 15 I Nr.2):
+  + Haftungsvergütung VerwGmbH:  + 18.000 €
+  + Mieteinnahme Renate:         + 12.000 €
+  (12 × 1.000 € = 12.000 €)
+  GF-Vergütung Sohn Michael:     NICHT! (kein Gesellschafter)
+  
+= Gesamtgewinn Mitunternehmerschaft: 1.430.000 €
+
+Verteilung:
+  1. Vorabvergütungen zuordnen:
+     Polster VerwGmbH (Haftung):   – 18.000 €
+     Renate Polster (Miete):       – 12.000 €
+  
+  2. Restgewinn nach Quoten:
+     = 1.430.000 – 18.000 – 12.000 = 1.400.000 €
+     Renate (95%):   1.400.000 × 95% = 1.330.000 €
+     VerwGmbH (5%):  1.400.000 × 5%  =    70.000 €
+
+Gesamtanteil je Mitunternehmer:
+  Renate Polster:      1.330.000 + 12.000 = 1.342.000 €
+  Polster VerwGmbH:       70.000 + 18.000 =    88.000 €
+  Summe:                                   1.430.000 € ✓</div>
+      <div class="box box-ok"><i>✅</i><span>Michael Polster (GF, kein Gesellschafter): Seine Vergütung ist normale Betriebsausgabe der KG und bei ihm Einkünfte aus nichtselbstständiger Arbeit — KEINE Sondervergütung i.S.v. § 15 Abs.1 Nr.2 EStG.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Fall 4 -->
+<div class="card">
+  <div class="prio prio-med">Fall 4 · AO-Verjährung · 6 Punkte</div>
+  <div class="card-title">📅 Prüfungsfall: Festsetzungsverjährung</div>
+  <div class="praxis">
+    <div class="praxis-hd">📋 Sachverhalt</div>
+    <div class="praxis-body">
+      Die Software GmbH hat die USt-Jahreserklärung 2018 am <strong>15. August 2019</strong> beim zuständigen FA eingereicht. Das FA bearbeitete die Erklärung, stimmte zu und der Bescheid erging am <strong>10. September 2019</strong>.<br><br>
+      Im <strong>November 2023</strong> stellt ein FA-Prüfer fest, dass in der Jahreserklärung 2018 fälschlicherweise ein innergemeinschaftlicher Erwerb nicht versteuert wurde (vergessen, fahrlässig — kein Vorsatz).<br><br>
+      a) Geben Sie an, welches FA für die USt-JE 2018 zuständig ist.<br>
+      b) Begründen Sie, warum es sich bei der USt-JE um eine Steuerfestsetzung handelt.<br>
+      c) Prüfen Sie, ob der Bescheid im November 2023 noch geändert werden kann.<br>
+      d) Nach welcher Vorschrift wäre eine Änderung möglich?
+    </div>
+    <button class="sol-btn" onclick="toggleSol('fall4-sol')">✅ Musterlösung anzeigen</button>
+    <div class="solution" id="fall4-sol">
+      <div class="schema green">a) Zuständiges FA:
+   FA am Sitz der Software GmbH (§ 21 AO)
+
+b) Steuerfestsetzung:
+   Die USt-JE ist eine Steuerfestsetzung (§ 150 Abs.1 AO),
+   da die Jahreserklärung einer Steuererklärung entspricht
+   und das FA daraufhin einen Steuerbescheid erlässt
+   (§ 155 AO). Jahres-USt-Erklärung = Steuerfestsetzung
+   unter Vorbehalt der Nachprüfung (§ 168 AO).
+   NICHT: Steueranmeldung (das sind Voranmeldungen)
+
+c) Verjährungsprüfung November 2023:
+   Steuerentstehung: 2018
+   Abgabe der Erklärung: 15.08.2019
+   Anlaufhemmung § 170 Abs.2: Frist beginnt 31.12.2019
+   Regelverjährung 4 Jahre: Ablauf 31.12.2023
+   
+   November 2023: Frist läuft noch!
+   → Änderung ist grundsätzlich möglich.
+   
+   ABER: fahrlässig (kein Vorsatz) → 4 Jahre
+   Bei Vorsatz wären es 10 Jahre.
+
+d) Änderungsvorschrift:
+   § 173 Abs.1 Nr.1 AO:
+   Neue Tatsachen, die zu einer höheren Steuer führen.
+   Der nicht versteuerte igE ist eine neue Tatsache
+   → Änderung zu Ungunsten des Steuerpflichtigen.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Fall 5 -->
+<div class="card">
+  <div class="prio prio-med">Fall 5 · vGA + § 8b · 8 Punkte</div>
+  <div class="card-title">🔄 Prüfungsfall: vGA + Teileinkünfte</div>
+  <div class="praxis">
+    <div class="praxis-hd">📋 Sachverhalt</div>
+    <div class="praxis-body">
+      <strong>Vera Wagner</strong> ist zu 50% an der Software GmbH beteiligt (Betriebsvermögen). Sie ist außerdem Geschäftsführerin und erhält ein Gehalt von <strong>420.000 €</strong>. Das branchenübliche Gehalt beträgt <strong>260.000 €</strong>.<br><br>
+      Die Software GmbH gewährt der Vera Wagner außerdem ein zinsloses Darlehen von <strong>200.000 €</strong>. Der marktübliche Zinssatz beträgt <strong>4% p.a.</strong><br><br>
+      Persönlicher Steuersatz Vera Wagner: 42%<br><br>
+      <strong>Ermitteln Sie die steuerlichen Auswirkungen beim Einkommen der GmbH und bei Vera Wagner (ohne SolZ).</strong>
+    </div>
+    <button class="sol-btn" onclick="toggleSol('fall5-sol')">✅ Musterlösung anzeigen</button>
+    <div class="solution" id="fall5-sol">
+      <div class="schema green">SCHRITT 1: vGA identifizieren
+
+  vGA 1 — überhöhtes GF-Gehalt:
+  Differenz: 420.000 – 260.000 = 160.000 €
+
+  vGA 2 — zinsloses Darlehen:
+  Fremdübliche Zinsen: 200.000 × 4% = 8.000 €
+
+SCHRITT 2: Auswirkung bei der Software GmbH
+
+  Außerbilanzielle Hinzurechnung:
+  + 160.000 € (Gehalts-vGA)
+  +   8.000 € (Zins-vGA)
+  = 168.000 € erhöhen das KSt-Einkommen
+  
+  KSt darauf: 168.000 × 15% = 25.200 €
+  
+  GewSt: 168.000 × (3,5% × Hebesatz)
+
+SCHRITT 3: Auswirkung bei Vera Wagner
+
+  (Annahme: BV-Beteiligung → TEV anwendbar)
+  
+  vGA gilt als Kapitalertrag (§ 20 Abs.1 Nr.1 EStG)
+  
+  Teileinkünfteverfahren (§ 3 Nr.40 EStG):
+  Steuerpflichtig: 60% × 168.000 = 100.800 €
+  ESt: 100.800 × 42% = 42.336 €
+  
+  Davon kann Vera abziehen (§ 3c Abs.2):
+  Werbungskosten × 60% (falls vorhanden)
+
+Einbehaltene KapESt (§ 43 EStG):
+  168.000 × 25% = 42.000 € (vorläufig)
+  → Anrechnung auf ESt bei Veranlagung</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════
+     BLOCK 5 — IHK ANTWORTSTIL
+══════════════════════════════════ -->
+<section class="section" id="s-style">
+<div class="sec-hd">
+  <span class="step-lbl">✍️ Block 5 — IHK-Antwortstil</span>
+  <h2>So schreibt man prüfungsreife Antworten</h2>
+  <p>Der Unterschied zwischen 6 und 10 Punkten liegt oft nicht im Wissen — sondern in der Formulierung.</p>
+</div>
+
+<!-- Grundprinzip -->
+<div class="card">
+  <div class="card-title">📐 Das IHK-Antwortprinzip</div>
+  <div class="steps">
+    <div class="step-item"><span class="step-n">1</span><span><strong>Tatbestand qualifizieren:</strong> „Bei dem vorliegenden Sachverhalt handelt es sich um…"</span></div>
+    <div class="step-item"><span class="step-n">2</span><span><strong>Rechtsgrundlage nennen:</strong> „…gemäß § XX GewStG / UStG / EStG."</span></div>
+    <div class="step-item"><span class="step-n">3</span><span><strong>Voraussetzungen prüfen:</strong> „Die Voraussetzungen liegen vor, weil…"</span></div>
+    <div class="step-item"><span class="step-n">4</span><span><strong>Berechnung zeigen:</strong> Jeden Schritt einzeln — Formel, Einsetzen, Ergebnis.</span></div>
+    <div class="step-item"><span class="step-n">5</span><span><strong>Ergebnis formulieren:</strong> „Damit ergibt sich eine Gewerbesteuer von X €."</span></div>
+  </div>
+</div>
+
+<!-- Vergleich schlechte vs. gute Antworten -->
+<div class="card">
+  <div class="card-title">❌ vs. ✅ — Antwortvergleiche</div>
+
+  <div style="margin-bottom:14px">
+    <div class="ans-bad"><div class="ans-label">❌ Schlechte Antwort (0–1 Punkte)</div>Leasing wird hinzugerechnet mit 1/5 × 25%.</div>
+    <div class="ans-good"><div class="ans-label">✅ Gute Antwort (2 Punkte)</div>Die Leasingaufwendungen für bewegliche Wirtschaftsgüter in Höhe von 25.000 € sind gemäß § 8 Nr.1d GewStG mit 1/5 × 25% = 1.250 € dem Gewerbeertrag hinzuzurechnen.</div>
+  </div>
+
+  <div style="margin-bottom:14px">
+    <div class="ans-bad"><div class="ans-label">❌ Schlechte Antwort</div>Es liegt eine vGA vor, daher muss das Einkommen erhöht werden.</div>
+    <div class="ans-good"><div class="ans-label">✅ Gute Antwort</div>Das Gehalt übersteigt den branchenüblichen Rahmen. Die Differenz von 160.000 € stellt eine verdeckte Gewinnausschüttung im Sinne von § 8 Abs.3 S.2 KStG dar, da die GmbH einen Vorteil gewährt, den sie einem fremden Dritten nicht gewährt hätte. Der Betrag ist dem Einkommen der GmbH außerbilanziell hinzuzurechnen.</div>
+  </div>
+
+  <div style="margin-bottom:14px">
+    <div class="ans-bad"><div class="ans-label">❌ Schlechte Antwort</div>Nicht steuerbar in Deutschland.</div>
+    <div class="ans-good"><div class="ans-label">✅ Gute Antwort</div>Da es sich um eine sonstige Leistung an einen Unternehmer handelt, liegt der Leistungsort gemäß § 3a Abs.2 UStG am Sitz des Leistungsempfängers (Empfängerort). Der Leistungsort befindet sich damit in Österreich, nicht im Inland. Die Leistung ist somit gemäß § 1 Abs.1 Nr.1 UStG in Deutschland nicht steuerbar.</div>
+  </div>
+
+  <div>
+    <div class="ans-bad"><div class="ans-label">❌ Schlechte Antwort</div>Verjährt nach 4 Jahren.</div>
+    <div class="ans-good"><div class="ans-label">✅ Gute Antwort</div>Die reguläre Festsetzungsfrist beträgt gem. § 169 Abs.2 Nr.2 AO vier Jahre. Sie beginnt gemäß § 170 Abs.2 Nr.1 AO (Anlaufhemmung) mit Ablauf des Kalenderjahres, in dem die Steuererklärung eingereicht wurde, also am 31.12.2019. Die Frist endet damit am 31.12.2023. Im November 2023 ist die Verjährungsfrist noch nicht abgelaufen, eine Änderung ist daher grundsätzlich möglich.</div>
+  </div>
+</div>
+
+<!-- Standardsätze -->
+<div class="card">
+  <div class="card-title">📝 Satzbausteine für maximale Punkte</div>
+  <div class="schema blue">TATBESTAND QUALIFIZIEREN:
+  „Bei dem vorliegenden Sachverhalt handelt es sich um [X] i.S.v. § XX [Gesetz]."
+  „Die Zahlung ist als [vGA / Sondervergütung / steuerpflichtige Einnahme] zu qualifizieren."
+
+RECHTSGRUNDLAGE:
+  „…gemäß § 8 Nr.1d GewStG…"
+  „…nach Maßgabe des § 3a Abs.2 UStG…"
+  „…im Sinne von § 15 Abs.1 Nr.2 EStG…"
+
+VORAUSSETZUNGEN:
+  „Die Voraussetzungen liegen vor, da [Begründung]."
+  „Ein fremder Dritter hätte diese Leistung nicht zu diesen Konditionen erhalten."
+
+STEUERLICHE FOLGE:
+  „Damit erhöht sich der Gewerbeertrag um X €."
+  „Der Betrag ist dem Einkommen der GmbH außerbilanziell hinzuzurechnen."
+  „Die Leistung ist nicht steuerbar, da der Leistungsort nicht im Inland liegt."
+
+ERGEBNIS:
+  „Es ergibt sich eine Gewerbesteuer von X €."
+  „Vera Wagner erzielt Einkünfte aus Kapitalvermögen in Höhe von X €."</div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════
+     BLOCK 6 — SPICKZETTEL
+══════════════════════════════════ -->
+<section class="section" id="s-spick">
+<div class="spick-hero">
+  <h2>★ Der Spickzettel</h2>
+  <p>Alles Wesentliche — dein <em>ruhiger Anker</em> kurz vor der Prüfung</p>
+</div>
+
+<div class="scard">
+  <div class="scard-hd"><span class="scard-ico">⏱</span><span class="scard-title">Zeitplan — 240 Min</span></div>
+  <div class="time-r"><div class="t-chip">0–10 Min</div><div class="t-desc">Anlage 1 lesen, Struktur verstehen</div><div class="t-pts">—</div></div>
+  <div class="time-r"><div class="t-chip">10–60 Min</div><div class="t-desc">⭐ Aufg. 1 Gewerbesteuer</div><div class="t-pts">16 P</div></div>
+  <div class="time-r"><div class="t-chip">60–110 Min</div><div class="t-desc">⭐ Aufg. 5 Umsatzsteuer</div><div class="t-pts">16 P</div></div>
+  <div class="time-r"><div class="t-chip">110–155 Min</div><div class="t-desc">Aufg. 7 Plankostenrechnung</div><div class="t-pts">18 P</div></div>
+  <div class="time-r"><div class="t-chip">155–195 Min</div><div class="t-desc">Aufg. 3 KG-Gewinnverteilung</div><div class="t-pts">16 P</div></div>
+  <div class="time-r"><div class="t-chip">195–225 Min</div><div class="t-desc">Aufg. 2 + 4 + 6</div><div class="t-pts">28 P</div></div>
+  <div class="time-r"><div class="t-chip">225–240 Min</div><div class="t-desc">⚡ §§ nachträgen — nie leer lassen!</div><div class="t-pts">—</div></div>
+</div>
+
+<div class="scard">
+  <div class="scard-hd"><span class="scard-ico">🏙️</span><span class="scard-title">GewSt-Kurzschema</span></div>
+  <div class="schema" style="margin:0;font-size:11.5px">StB-Gewinn + GewSt-VA + KSt-VA (außerbilanziell)
++ § 8: Zinsen×25% | Leasing bew.×1/5×25%
+        Miete bew.×1/5×25% | Miete unbew.×1/2×25%
+        Lizenzen×1/4×25% | Spenden hinzurechnen
+– § 9: Grundst. 1,2%EW | Div.≥15% | Spenden
+= Gewerbeertrag (↓100€!)
+– 24.500 € (NUR PersGes./EinzelU!)
+×3,5% ×Hebesatz = GewSt</div>
+</div>
+
+<div class="scard">
+  <div class="scard-hd"><span class="scard-ico">🏪</span><span class="scard-title">USt 9-Schema (kompakt)</span></div>
+  <div class="schema" style="margin:0;font-size:11.5px">① Art: Lieferung §3I / sonst.L. §3IX
+② Ort: B2B→Empfänger §3aII | B2C→Erbringer §3aI
+        igL §4 Nr.1b: steuerfrei | Ausfuhr §4 Nr.1a: steuerfrei
+③ Steuerbar: §1 I Nr.1 UStG
+④ Befreiung: §4 UStG prüfen
+⑤ BMG: §10 I (Entgelt netto)
+⑥ Satz: 19% / 7% §12
+⑦ Entstehung: §13 I Nr.1a (Soll: Ablauf VAZ)
+⑧ Schuldner: §13a (UN) / §13b (Reverse Charge)
+⑨ VSt: §15 I — Betrag + Zeitraum</div>
+</div>
+
+<div class="scard">
+  <div class="scard-hd"><span class="scard-ico">🪤</span><span class="scard-title">10 kritische Fallen</span></div>
+  <div class="box box-warn"><i>⚡</i><span>GewSt-Freibetrag 24.500 € → NUR PersGes./EinzelU, NICHT AG/GmbH!</span></div>
+  <div class="box box-warn"><i>⚡</i><span>Beteiligung: GewSt-Kürzung erst ab ≥ 15% (§ 9 Nr.2a) — aber KSt § 8b ab 0%!</span></div>
+  <div class="box box-warn"><i>⚡</i><span>GewErtrag auf volle 100 € ABRUNDEN (nicht kaufmännisch runden!)</span></div>
+  <div class="box box-warn"><i>⚡</i><span>GewSt und KSt als BA gebucht → außerbilanzielle Hinzurechnung!</span></div>
+  <div class="box box-warn"><i>⚡</i><span>B2B sonstige Leistung → EMPFÄNGERORT (nicht Erbringerort!)</span></div>
+  <div class="box box-warn"><i>⚡</i><span>Reverse Charge: Empfänger schuldet USt → VSt gleichzeitig → Nullsumme</span></div>
+  <div class="box box-warn"><i>⚡</i><span>KG: Sondervergütungen ZUERST zuordnen, dann Rest nach Quote!</span></div>
+  <div class="box box-warn"><i>⚡</i><span>Firmenwagen: BRUTTO-Listenpreis ab Erstzulassung (nicht Kaufpreis!)</span></div>
+  <div class="box box-warn"><i>⚡</i><span>AO-Frist: beginnt nach Ablauf des Jahres der Abgabe (Anlaufhemmung!)</span></div>
+  <div class="box box-warn"><i>⚡</i><span>§ 8b KStG 5%-Pauschal-BA gilt bei Dividenden UND Veräußerungsgewinnen!</span></div>
+</div>
+
+<div class="scard">
+  <div class="scard-hd"><span class="scard-ico">⚖️</span><span class="scard-title">Paragraphen Schnellreferenz</span></div>
+  <div class="schema" style="margin:0;font-size:11.5px">GewSt: §7(Gewinn) §8(HR) §9(KÜ) §11(SMZ/FB)
+KSt:   §8 III S.2(vGA) §8b(95%frei) §10 Nr.2(KSt-BA)
+ESt:   §3 Nr.40(TEV) §15 I Nr.2(KG) §16(Veräuß.)
+       §6 I Nr.4 S.2(Kfz 1%) §4 V Nr.6b(Fahrten)
+USt:   §1(Steuerbarkeit) §3a(Ort) §4(Befreiung)
+       §10(BMG) §12(Satz) §13a/b(Schuldner) §15(VSt)
+AO:    §169(Verjährung) §170(Anlauf) §173(Tatsachen)
+       §175(Grundlagenbescheid) §129(off.Unrichtigkeit)</div>
+</div>
+
+<div class="moti">
+  <div class="moti-q">„Tatbestand — Rechtsgrundlage — Voraussetzungen — Berechnung — Ergebnis. Das ist die Sprache der IHK-Prüfer. Wer so antwortet, holt die Punkte."</div>
+  <div class="moti-s">Du hast drei Tage investiert. Das hier ist der letzte Schritt. 🌿</div>
+</div>
+</section>
+
+</div><!-- /content -->
+
+<!-- QUIZ SECTION (standalone) -->
+<section class="section" id="s-quiz" style="display:none">
+<div class="content" style="padding-bottom:88px">
+<div class="sec-hd">
+  <span class="step-lbl">🧠 Block 4b — Schnelltest</span>
+  <h2>Flashcard-Quiz</h2>
+  <p>Tippe auf eine Antwort. Sofortiges Feedback mit Erklärung.</p>
+</div>
+
+<div class="quiz-card" id="q1">
+  <div class="quiz-q">Der Freibetrag von 24.500 € bei der Gewerbesteuer gilt für:</div>
+  <div class="quiz-opts">
+    <div class="quiz-opt" onclick="answer('q1',this,false,'Falsch. AGs sind Kapitalgesellschaften. Der Freibetrag gilt nur für natürliche Personen und Personengesellschaften (§ 11 Abs.1 GewStG).')">A) Aktiengesellschaften (AG)</div>
+    <div class="quiz-opt" onclick="answer('q1',this,false,'Falsch. GmbHs sind Kapitalgesellschaften und erhalten keinen Freibetrag.')">B) GmbH</div>
+    <div class="quiz-opt" onclick="answer('q1',this,true,'Richtig! § 11 Abs.1 GewStG: Der Freibetrag gilt für natürliche Personen und Personengesellschaften (OHG, KG, GbR) — nicht für Kapitalgesellschaften.')">C) GmbH & Co. KG</div>
+    <div class="quiz-opt" onclick="answer('q1',this,false,'Falsch. Die SE ist eine europäische Aktiengesellschaft, also Kapitalgesellschaft ohne Freibetrag.')">D) Societas Europaea (SE)</div>
+  </div>
+  <div class="quiz-feedback" id="q1-fb"></div>
+</div>
+
+<div class="quiz-card" id="q2">
+  <div class="quiz-q">Eine GmbH erbringt IT-Beratungsleistungen für einen Unternehmer in Paris (Frankreich). Wo liegt der Leistungsort?</div>
+  <div class="quiz-opts">
+    <div class="quiz-opt" onclick="answer('q2',this,false,'Falsch. Der Erbringerort (Deutschland) gilt nur bei B2C-Leistungen.')">A) Sitz der GmbH (Deutschland)</div>
+    <div class="quiz-opt" onclick="answer('q2',this,true,'Richtig! B2B-sonstige Leistung: § 3a Abs.2 UStG → Leistungsort = Sitz des Empfängers (Paris, Frankreich) → nicht steuerbar in Deutschland.')">B) Sitz des Empfängers (Frankreich)</div>
+    <div class="quiz-opt" onclick="answer('q2',this,false,'Falsch. Beim Vertragsabschluss gilt kein eigener Leistungsort.')">C) Ort des Vertragsabschlusses</div>
+    <div class="quiz-opt" onclick="answer('q2',this,false,'Falsch. Das Entgelt hat keinen Einfluss auf den Leistungsort.')">D) Überall, wegen des Onlinezugangs</div>
+  </div>
+  <div class="quiz-feedback" id="q2-fb"></div>
+</div>
+
+<div class="quiz-card" id="q3">
+  <div class="quiz-q">Was sind „Sondervergütungen" bei einer KG i.S.v. § 15 Abs.1 Nr.2 EStG?</div>
+  <div class="quiz-opts">
+    <div class="quiz-opt" onclick="answer('q3',this,false,'Falsch. Gehälter an Fremde (Nicht-Gesellschafter) sind normale Betriebsausgaben — keine Sondervergütungen.')">A) Gehälter an alle Angestellten der KG</div>
+    <div class="quiz-opt" onclick="answer('q3',this,true,'Richtig! Sondervergütungen sind Vergütungen, die die KG an ihre eigenen Gesellschafter für Tätigkeiten, Darlehen oder Nutzungsüberlassungen zahlt. Sie gehören steuerlich zu den Einkünften des Gesellschafters aus Gewerbebetrieb.')">B) Leistungsvergütungen der KG an ihre Gesellschafter (Tätigkeits-, Darlehens-, Nutzungsvergütung)</div>
+    <div class="quiz-opt" onclick="answer('q3',this,false,'Falsch. Dividenden einer KG gibt es nicht — das ist bei Kapitalgesellschaften.')">C) Dividenden aus der KG-Beteiligung</div>
+    <div class="quiz-opt" onclick="answer('q3',this,false,'Falsch. Gewinnvorababzüge sind Vorabgewinnanteile aus dem Gesellschaftsvertrag, keine Sondervergütungen.')">D) Vorabgewinnanteile laut Gesellschaftsvertrag</div>
+  </div>
+  <div class="quiz-feedback" id="q3-fb"></div>
+</div>
+
+<div class="quiz-card" id="q4">
+  <div class="quiz-q">Die Festsetzungsverjährung für die USt 2020 endet (Erklärung wurde am 20.04.2021 abgegeben, kein Vorsatz)?</div>
+  <div class="quiz-opts">
+    <div class="quiz-opt" onclick="answer('q4',this,false,'Falsch. Die Frist beginnt nicht schon Ende 2020, da die Erklärung erst 2021 abgegeben wurde (Anlaufhemmung § 170 Abs.2 AO).')">A) Am 31.12.2024</div>
+    <div class="quiz-opt" onclick="answer('q4',this,true,'Richtig! Anlaufhemmung § 170 Abs.2: Frist beginnt erst nach Ablauf des Jahres der Abgabe (2021). 4 Jahre ab 31.12.2021 = 31.12.2025.')">B) Am 31.12.2025</div>
+    <div class="quiz-opt" onclick="answer('q4',this,false,'Falsch. 10 Jahre gelten nur bei vorsätzlicher Steuerhinterziehung (§ 169 Abs.2 Nr.1 AO).')">C) Am 31.12.2031</div>
+    <div class="quiz-opt" onclick="answer('q4',this,false,'Falsch. Die Verjährungsfrist bei der Umsatzsteuer beträgt 4 Jahre, nicht 2.')">D) Am 31.12.2023</div>
+  </div>
+  <div class="quiz-feedback" id="q4-fb"></div>
+</div>
+
+<div class="quiz-card" id="q5">
+  <div class="quiz-q">§ 8b Abs.1 KStG befreit Dividenden bei Kapitalgesellschaften. Welcher Betrag bleibt tatsächlich steuerpflichtig?</div>
+  <div class="quiz-opts">
+    <div class="quiz-opt" onclick="answer('q5',this,false,'Falsch. Die gesamte Dividende wäre 100% steuerpflichtig.')">A) 100% der Dividende</div>
+    <div class="quiz-opt" onclick="answer('q5',this,false,'Falsch. 50% ist der alte Halbeinkünfteverfahren-Satz, nicht mehr gültig für Körperschaften.')">B) 50% der Dividende</div>
+    <div class="quiz-opt" onclick="answer('q5',this,true,'Richtig! § 8b Abs.1 befreit 95%, aber § 8b Abs.5 ordnet an, dass 5% der Dividende als nicht abziehbare Betriebsausgaben gelten → effektiv 5% steuerpflichtig.')">C) 5% der Dividende (§ 8b Abs.5 KStG)</div>
+    <div class="quiz-opt" onclick="answer('q5',this,false,'Falsch. 0% wäre vollständige Steuerfreiheit — aber § 8b Abs.5 verhindert das.')">D) 0% — vollständig steuerfrei</div>
+  </div>
+  <div class="quiz-feedback" id="q5-fb"></div>
+</div>
+</div>
+</section>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" onclick="go('kern',0)"><span class="bnav-icon">📚</span><span class="bnav-label">Kern</span></button>
+  <button class="bnav-btn" onclick="go('traps',1)"><span class="bnav-icon">🪤</span><span class="bnav-label">Fallen</span></button>
+  <button class="bnav-btn" onclick="go('quick',2)"><span class="bnav-icon">⚡</span><span class="bnav-label">Schnell</span></button>
+  <button class="bnav-btn" onclick="go('training',3)"><span class="bnav-icon">🎯</span><span class="bnav-label">Training</span></button>
+  <button class="bnav-btn" onclick="go('style',4)"><span class="bnav-icon">✍️</span><span class="bnav-label">Stil</span></button>
+  <button class="bnav-btn" onclick="go('quiz',5)"><span class="bnav-icon">🧠</span><span class="bnav-label">Quiz</span></button>
+  <button class="bnav-btn" onclick="go('spick',6)"><span class="bnav-icon">★</span><span class="bnav-label">Spick</span></button>
+</nav>
+
+<script>
+// Navigation
+const secs=['kern','traps','quick','training','style','quiz','spick'];
+function go(id,i){
+  secs.forEach(s=>{const el=document.getElementById('s-'+s);if(el)el.style.display='none';if(el)el.classList.remove('active')});
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
+  const el=document.getElementById('s-'+id);
+  if(el){el.style.display='block';el.classList.add('active')}
+  document.querySelectorAll('.bnav-btn')[i].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Collapsible
+function tog(id){
+  const b=document.getElementById(id);
+  const o=b.classList.contains('open');
+  document.querySelectorAll('.coll').forEach(x=>x.classList.remove('open'));
+  if(!o)b.classList.add('open');
+}
+
+// Solutions
+function toggleSol(id){
+  const s=document.getElementById(id);
+  s.classList.toggle('show');
+  const btn=s.previousElementSibling;
+  if(btn&&btn.classList.contains('sol-btn')){
+    btn.textContent=s.classList.contains('show')?'🔼 Lösung ausblenden':'✅ Lösung anzeigen';
+  }
+}
+
+// Quiz
+function answer(qid,el,correct,explanation){
+  const card=document.getElementById(qid);
+  if(card.dataset.answered)return;
+  card.dataset.answered='1';
+  card.querySelectorAll('.quiz-opt').forEach(o=>o.style.pointerEvents='none');
+  el.classList.add(correct?'correct':'wrong');
+  const fb=document.getElementById(qid+'-fb');
+  fb.textContent=(correct?'✅ Richtig! ':'❌ Falsch. ')+explanation;
+  fb.className='quiz-feedback show '+(correct?'ok':'no');
+}
+
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const e=document.documentElement;
+  document.getElementById('progress').style.width=(e.scrollTop/(e.scrollHeight-e.clientHeight)*100)+'%';
+},{passive:true});
+</script>
+</body>
+</html>
